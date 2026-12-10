@@ -1,4 +1,4 @@
-package com.qa.page.google;
+package com.qa.page.bing;
 
 import com.qa.kelvin.annotation.PageFragment;
 import com.qa.page.Base;

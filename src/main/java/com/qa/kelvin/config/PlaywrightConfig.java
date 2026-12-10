@@ -16,7 +16,7 @@ public class PlaywrightConfig {
     @Value("${browser:chromium}")
     private String browserType;
 
-    @Value("${browser.headless:false}")
+    @Value("${browser.headless:true}")
     private boolean headless;
 
     @Value("${default.timeout:30000}")

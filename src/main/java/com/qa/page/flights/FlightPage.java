@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 @Page
 public class FlightPage extends Base {
 
-    private static final String NAV_LINKS = "nav.rlGvde a";
+    private static final String NAV_LINKS = "main a[href$='/training/browse/']";
 
     public void goTo(final String url) {
         page.navigate(url);

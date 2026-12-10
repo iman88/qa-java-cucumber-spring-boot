@@ -1,4 +1,4 @@
-package com.qa.page.google;
+package com.qa.page.bing;
 
 import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
 @Page
-public class GooglePage extends Base {
+public class BingPage extends Base {
 
     @Autowired
     private SearchComponent searchComponent;

@@ -9,9 +9,6 @@ A **Cucumber / TestNG / Spring Boot** test automation framework demonstrating ho
 This repository is a modernised fork of the sample code from the Udemy course  
 **"SDET: Test Automation Framework [Java + Spring Boot]"** by **Vinoth Selvaraj (vIns)** — [vinsguru.com](https://vinsguru.com).
 
-> Course slug: `cucumber-with-spring-boot` · Published June 2020 · Marked outdated 2024  
-> The original GitHub repository has since been deleted by the author.
-
 The original course used Selenium WebDriver + Java 17. This fork replaces Selenium with Playwright and updates the entire stack to Java 21 + Spring Boot 4.1.x while keeping the same architectural narrative.
 
 ---
@@ -80,9 +77,9 @@ src/main/java/com/qa/
 └── page/
     ├── Base.java                    # Abstract base: injects Page + ApplicationContext; exposes setPage()/defaultPage()
     ├── flights/
-    │   └── FlightPage.java          # Nav-link test page (S3-hosted)
-    ├── google/
-    │   ├── GooglePage.java          # Bing search page (renamed from original course)
+    │   └── FlightPage.java          # Localized Microsoft Learn links
+    ├── bing/
+    │   ├── BingPage.java          # Bing search page
     │   ├── SearchComponent.java     # Search box fragment
     │   └── SearchResult.java        # Result list fragment
     ├── visa/
@@ -99,7 +96,7 @@ src/test/java/com/qa/
 ├── bdd/
 │   ├── CucumberRunner.java          # Secondary runner — @visa tag
 │   ├── CucumberHooks.java           # @After(order=0): closes browser + clears thread scope
-│   ├── GoogleSteps.java             # Cucumber steps for search feature
+│   ├── BingSteps.java             # Cucumber steps for search feature
 │   └── VisaSteps.java               # Cucumber steps for visa feature
 ├── flights/                         # TestNG: Spring @Value + locale / i18n tests
 │   ├── FlightAppDetails.java
@@ -114,9 +111,9 @@ src/test/java/com/qa/
 │   ├── Salary.java
 │   └── JuniorSeniorTest.java
 ├── testNG/
-│   ├── googletest/
-│   │   ├── Google1Test.java         # Full search + screenshot
-│   │   ├── Google2Test.java
+│   ├── bingtest/
+│   │   ├── Bing1Test.java         # Full search + screenshot
+│   │   ├── Bing2Test.java
 │   │   └── MultiBrowserTest.java    # Launches chromium + firefox in parallel
 │   └── visa/
 │       └── UserVisaTest.java
@@ -125,7 +122,7 @@ src/test/java/com/qa/
 
 src/test/resources/
 ├── features/
-│   ├── search.feature               # @google — Bing search scenarios
+│   ├── search.feature               # @bing — Bing search scenarios
 │   └── visa-registration.feature   # @visa — form fill scenarios
 ├── language/
 │   ├── en.properties
@@ -146,7 +143,7 @@ mvn test
 
 ### Filter by tag
 ```bash
-mvn test -Dcucumber.filter.tags="@google"
+mvn test -Dcucumber.filter.tags="@bing"
 mvn test -Dcucumber.filter.tags="@visa"
 mvn test -Dcucumber.filter.tags="@all"
 ```
@@ -157,9 +154,9 @@ mvn test -Dspring.profiles.active=remote
 ```
 Configure `playwright.remote.url` in `src/main/resources/application-remote.properties`.
 
-### Headless mode
+### Headed mode (headless is the default)
 ```bash
-mvn test -Dbrowser.headless=true
+mvn test -Dbrowser.headless=false
 ```
 
 ---
@@ -169,7 +166,7 @@ mvn test -Dbrowser.headless=true
 ```properties
 application.url=https://www.bing.com
 browser=chromium          # chromium | firefox | webkit
-browser.headless=false
+browser.headless=true
 default.timeout=30000
 screenshot.path=./logs
 ```

@@ -6,7 +6,7 @@ Use this skill to run tests, fix failures, or update dependencies for the `qa-ja
 
 ```bash
 mvn test                                       # full suite (both CucumberRunners, all tags)
-mvn test -Dcucumber.filter.tags="@google"      # Bing search tests only
+mvn test -Dcucumber.filter.tags="@bing"      # Bing search tests only
 mvn test -Dcucumber.filter.tags="@visa"        # visa form tests only
 mvn test -Dspring.profiles.active=remote       # remote Playwright browser
 mvn test-compile                               # compile-only check

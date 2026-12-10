@@ -1,9 +1,9 @@
 @all
-Feature: Google search
+Feature: Bing search
 
-  @google
-  Scenario Outline: I want to search on google site - keyword: <keyword>
-    Given I am on the google site
+  @bing
+  Scenario Outline: I want to search on Bing site - keyword: <keyword>
+    Given I am on the Bing site
     When I click on Accept All button
     When I enter "<keyword>" as a keyword
     Then I should see search results page

@@ -9,9 +9,10 @@ Java 21. Custom "kelvin" framework layer in `src/main/java/com/qa/kelvin/`.
 
 ```bash
 mvn test                                      # full Cucumber BDD suite
-mvn test -Dcucumber.filter.tags="@google"     # search tests only
+mvn test -Dcucumber.filter.tags="@bing"     # search tests only
 mvn test -Dcucumber.filter.tags="@visa"       # visa form tests only
 mvn test -Dspring.profiles.active=remote      # remote Playwright browser
+mvn test -Dbrowser.headless=false              # watch the tests locally
 mvn test-compile                              # compile only, no browser opened
 ```
 
@@ -43,14 +44,16 @@ BrowserScope does not invoke destruction callbacks. Lifecycle is managed by `Cuc
 
 ## Known Issues / Decisions
 
-- **Google replaced by Bing** — Google's CAPTCHA blocked automated searches. `application.url=https://www.bing.com`. Search locators: `[name='q']` for box, `li.b_algo` for results, `#b_results` for wait.
-- **Result count thresholds are conservative** — Bing returns fewer results per page than Google under parallel load. Feature thresholds: selenium≥2, java≥5, spring≥3.
+- Bing search uses `application.url=https://www.bing.com`.
+- Bing result count thresholds are selenium (2), java (5), and spring (3).
 - **exec:java was replaced by antrun** — `com.microsoft.playwright.CLI.main()` calls `System.exit()`, which killed Maven when run via `exec:java`. Fixed with `maven-antrun-plugin` using `fork="true"`.
 - **surefire-testng provider is explicit** — `spring-boot-starter-test` pulls in JUnit 5, causing surefire to auto-select JUnitPlatformProvider. The `surefire-testng` dependency in the plugin forces TestNG.
 
 ## Test Naming
 
-The search feature file still says "google site" in scenario names — this is intentional to preserve the original course narrative. Only the URL and locators changed.
+The `@bing` scenarios in `search.feature` use `BingSteps` and the page objects in `com.qa.page.bing`. The parallel TestNG suite uses `Bing1Test` and `Bing2Test` from `com.qa.testNG.bingtest`.
+
+Local browsers start headless by default.
 
 ## graphify
 

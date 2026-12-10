@@ -1,23 +1,23 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
 <suite name="spring-boot" parallel="tests" thread-count="2">
-    <test name="test-1 - Google1Test">
+    <test name="test-1 - Bing1Test">
         <classes>
-            <class name="com.qa.testNG.googletest.Google1Test" />
+            <class name="com.qa.testNG.bingtest.Bing1Test" />
         </classes>
     </test>
-    <test name="test-2 - Google2Test">
+    <test name="test-2 - Bing2Test">
         <classes>
-            <class name="com.qa.testNG.googletest.Google2Test" />
+            <class name="com.qa.testNG.bingtest.Bing2Test" />
         </classes>
     </test>
-    <test name="test-3 - Google1Test">
+    <test name="test-3 - Bing1Test">
         <classes>
-            <class name="com.qa.testNG.googletest.Google1Test" />
+            <class name="com.qa.testNG.bingtest.Bing1Test" />
         </classes>
     </test>
-    <test name="test-4 - Google2Test">
+    <test name="test-4 - Bing2Test">
         <classes>
-            <class name="com.qa.testNG.googletest.Google2Test" />
+            <class name="com.qa.testNG.bingtest.Bing2Test" />
         </classes>
     </test>
 </suite>

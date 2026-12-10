@@ -1,0 +1,10 @@
+{
+  "outputDir": "../.playwright-cli",
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {
+      "headless": true
+    }
+  }
+}

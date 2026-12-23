@@ -67,4 +67,4 @@ Rules:
 
 ## Browser automation
 
-Use `npx -y -p @playwright/cli@0.1.25 playwright-cli` for browser automation. It runs headless by default and writes artifacts to the ignored `.playwright-cli/` folder. A bare `npx playwright-cli` can fetch a different npm package.
+Use `npx -y -p @playwright/cli@0.1.27 playwright-cli` for browser automation. It runs headless by default and writes artifacts to the ignored `.playwright-cli/` folder. A bare `npx playwright-cli` can fetch a different npm package.
